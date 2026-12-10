@@ -20,15 +20,13 @@ namespace Guan.Logic
             string thisAssemblyName = thisAssembly.GetName().Name;
             LoadAssembly(thisAssembly, resourceType, addMethod);
 
-            HashSet<string> assemblies = new HashSet<string>();
             string externalAssemblies = Utility.GetConfig("ExternalAssemblies", string.Empty);
-            if (!string.IsNullOrEmpty(externalAssemblies))
+            if (string.IsNullOrEmpty(externalAssemblies))
             {
-                foreach (string name in externalAssemblies.Split(','))
-                {
-                    _ = assemblies.Add(name);
-                }
+                return;
             }
+
+            HashSet<string> assemblies = new HashSet<string>(externalAssemblies.Split(','));
 
             string assemblyPath = thisAssembly.Location;
             string directoryPath = Path.GetDirectoryName(assemblyPath);
