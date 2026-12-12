@@ -14,7 +14,7 @@
     <PackageTags>guan;logic-programming;netstandard20;csharp</PackageTags>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="System.Text.Json" Version="10.0.15" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
     <None Include="..\icon.png" Pack="true" PackagePath="\" />
     <None Include="..\guannuget.md" Pack="true" PackagePath="\" />
   </ItemGroup>
